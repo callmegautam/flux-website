@@ -1,7 +1,7 @@
 export const site = {
   name: 'flux',
   url: 'https://flux.gautamsuthar.in',
-  version: '0.3.0',
+  version: '0.4.0',
   license: 'MIT',
   pkg: '@iamgautamsuthar/flux',
   repo: 'callmegautam/flux',
@@ -73,7 +73,7 @@ export const faqs = [
   },
   {
     q: 'Is flux ready for production?',
-    a: 'Not yet. Flux is alpha software. It now resolves the full dependency tree and writes a lockfile, but it never runs lifecycle scripts, so packages that compile native code at install time will not work, and it has no workspace support. Use it on side projects and experiments, and keep npm or pnpm for anything you ship.',
+    a: 'Not yet. Flux is alpha software. It resolves the full dependency tree, writes a lockfile, runs the install scripts you allow and supports workspaces, but it is young and has been tested mostly on Linux. Use it on side projects and experiments, and keep npm or pnpm for anything you ship.',
   },
   {
     q: 'How do I install flux?',
@@ -85,7 +85,7 @@ export const faqs = [
   },
   {
     q: 'Does flux replace npm?',
-    a: 'It aims to. Flux talks to the same npm registry, reads and writes the same package.json, and installs into the same node_modules directory, so a project stays compatible with every other client. Until lifecycle scripts and workspaces land, treat it as a companion rather than a replacement.',
+    a: 'It aims to. Flux talks to the same npm registry, reads and writes the same package.json, and installs into the same node_modules directory, so a project stays compatible with every other client. While it is in alpha, treat it as a companion rather than a replacement.',
   },
   {
     q: 'Where does flux cache packages?',
@@ -127,7 +127,7 @@ export const commands = [
     name: 'install',
     args: '[package]',
     aliases: ['add'],
-    desc: 'Install one package, optionally at a version or range, and record it in package.json, or install every dependency already listed there. Pass --save-dev to record it under devDependencies, or --offline to install only from the local store.',
+    desc: 'Install one package, optionally at a version or range, and record it in package.json, or install every dependency already listed there. Pass --save-dev to record it under devDependencies, --offline to install only from the local store, or --ignore-scripts to run no lifecycle scripts.',
   },
   {
     name: 'uninstall',
@@ -151,13 +151,31 @@ export const commands = [
     name: 'list',
     args: '',
     aliases: ['ls', 'show'],
-    desc: 'Print every dependency currently installed.',
+    desc: 'Print every dependency currently installed. Pass --tree and --depth for the dependency tree.',
   },
   {
     name: 'outdated',
     args: '',
     aliases: ['out', 'old', 'new'],
     desc: 'Compare installed versions against what the registry publishes.',
+  },
+  {
+    name: 'why',
+    args: '<package>',
+    aliases: [],
+    desc: 'Show every path that pulls a package in.',
+  },
+  {
+    name: 'search',
+    args: '<query>',
+    aliases: [],
+    desc: 'Search the npm registry.',
+  },
+  {
+    name: 'audit',
+    args: '',
+    aliases: [],
+    desc: 'Check installed versions against npm security advisories. Pass --prod or --audit-level.',
   },
   {
     name: 'info',
@@ -179,9 +197,9 @@ export const commands = [
   },
   {
     name: 'cache',
-    args: '<info|dir|clean>',
+    args: '<info|dir|clean|prune>',
     aliases: [],
-    desc: 'Show the size of each cache layer, print the cache location, or clean some or all of it.',
+    desc: 'Show the size of each cache layer, print the cache location, clean it, or prune packages no project uses.',
   },
 ] as const;
 
@@ -229,30 +247,27 @@ export const envVars = [
 
 export const limitations = [
   {
-    title: 'No lifecycle scripts',
-    body: 'preinstall, install and postinstall are never run, so packages that compile native code at install time will not work.',
+    title: 'Scripts are opt in',
+    body: 'Dependencies run install scripts only when listed in flux.onlyBuiltDependencies in package.json. Scripts need Node on PATH.',
   },
   {
-    title: 'Peers are not auto installed',
-    body: 'Peer dependencies are resolved, but you still have to add them to package.json yourself.',
+    title: 'Scripts can reach the shared store',
+    body: "A script that edits another package's files in place changes that package for every project using it.",
   },
   {
-    title: 'No workspaces',
-    body: 'Monorepos and workspace protocols are not supported yet.',
+    title: 'One set of peers per package',
+    body: 'Each package version is linked against one set of peer dependencies for the whole project.',
+  },
+  {
+    title: 'Basic workspaces',
+    body: 'Workspaces install together, but cannot be filtered or published.',
   },
   {
     title: 'os and cpu are not enforced',
     body: 'Platform specific packages install everywhere, whether or not they can run there.',
   },
-  {
-    title: 'No store garbage collection',
-    body: 'The store only grows. Run flux cache clean to reclaim space.',
-  },
 ] as const;
 
 export const roadmap = [
-  'Registry search from the CLI',
-  'A dependency tree viewer',
-  'Workspace support',
-  'Vulnerability scanning',
+  'A rewrite in Rust',
 ] as const;

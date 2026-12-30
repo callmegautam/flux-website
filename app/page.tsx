@@ -89,8 +89,8 @@ export default async function Home() {
               <p className="max-w-[52ch] font-serif text-[1.08rem] leading-[1.7] text-ink-soft">
                 Every tarball you have ever pulled is kept once, per user, in a shared cache, so a
                 second project asking for the same package copies it out of your disk rather than
-                off the network. There is no plugin pipeline to boot, no lifecycle machinery to
-                walk, and no store to reconcile before the first byte moves.
+                off the network. There is no plugin pipeline to boot and no store to reconcile
+                before the first byte moves.
               </p>
               <p className="mt-5 max-w-[52ch] font-serif text-[1.08rem] leading-[1.7] text-ink-soft">
                 The result is a client that starts instantly and finishes quickly, on a cold cache
@@ -113,9 +113,8 @@ export default async function Home() {
           <aside className="mt-12 max-w-[54ch] border-l-2 border-red pl-6">
             <p className="tag mb-2 text-red">honest note</p>
             <p className="font-serif text-[1rem] italic leading-[1.65] text-ink-soft">
-              Flux is alpha. It resolves the full tree and writes a lockfile now, but it never runs
-              lifecycle scripts and has no workspaces yet, so it is not ready to run your production
-              build.{' '}
+              Flux is alpha. It handles lockfiles, install scripts and workspaces now, but it is
+              young, so it is not ready to run your production build.{' '}
               <TextLink href="/docs#limits">What it does not do yet</TextLink> is written out in
               full.
             </p>

@@ -78,7 +78,7 @@ export function llmsFull(): string {
     '## Status',
     '',
     `${site.name} ${site.version} is alpha software. It resolves the full dependency tree into a shared`,
-    'store and writes flux-lock.json, but never runs lifecycle scripts and has no workspace support.',
+    'store, writes flux-lock.json, runs allowed install scripts and supports workspaces.',
     'Use it on side projects and experiments, and keep npm or pnpm for anything you ship.',
     '',
     '## Why flux',
